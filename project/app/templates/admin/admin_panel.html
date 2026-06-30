@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boshqaruv Paneli | Texnopark Vacancy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --secondary: #7209b7;
+            --dark: #0f172a;
+            --dark-card: #1e293b;
+            --light: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Login Screen */
+        #login-screen {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--dark), var(--primary-dark));
+        }
+
+        .login-box {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .login-box h3 {
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--light);
+        }
+
+        .form-control-custom {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 10px;
+            padding: 12px 20px;
+            width: 100%;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .form-control-custom:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.15);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            width: 100%;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px var(--primary);
+        }
+
+        /* Dashboard Layout */
+        #app-screen {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--dark-card);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            position: fixed;
+            height: 100vh;
+            padding: 20px 0;
+            z-index: 10;
+        }
+
+        .sidebar-brand {
+            padding: 0 24px 20px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item {
+            padding: 0 16px;
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            color: var(--text-muted);
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .nav-link i {
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 30px;
+            width: calc(100% - 280px);
+        }
+
+        /* Cards */
+        .stat-card {
+            background: var(--dark-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .icon-primary { background: rgba(67, 97, 238, 0.1); color: var(--primary); }
+        .icon-success { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .icon-warning { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .icon-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .icon-secondary { background: rgba(114, 9, 183, 0.1); color: var(--secondary); }
+
+        .stat-details h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .stat-details p {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tables */
+        .custom-table {
+            width: 100%;
+            background: var(--dark-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .custom-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .custom-table th {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            padding: 16px 24px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .custom-table td {
+            padding: 16px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            vertical-align: middle;
+        }
+
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .custom-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge-role {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-teacher { background: rgba(245, 158, 11, 0.1); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.2); }
+        .badge-user { background: rgba(67, 97, 238, 0.1); color: var(--primary); border: 1px solid rgba(67, 97, 238, 0.2); }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .empty-state {
+            padding: 40px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .btn-add {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -8px var(--primary);
+        }
+
+        select.form-control-custom option {
+            background: #1e293b;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-box">
+            <div class="mb-4 text-center">
+                <i class="fas fa-shield-alt" style="font-size: 40px; color: var(--primary);"></i>
+            </div>
+            <h3>Admin Panel</h3>
+            <div class="alert alert-danger d-none" id="login-error">
+                Telefon raqam yoki parol noto'g'ri.
+            </div>
+            <form id="login-form">
+                <input type="text" class="form-control-custom" id="phone" placeholder="Telefon raqam (masalan: +998901234567 yoki 998901234567)" required>
+                <input type="password" class="form-control-custom" id="password" placeholder="Parol (4 xonali kod)" required>
+                <button type="submit" class="btn-primary-custom">Kirish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="app-screen">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt" style="color: var(--primary);"></i>
+                Texnopark Admin
+            </div>
+            <div class="nav-item">
+                <div class="nav-link active" onclick="switchTab('dashboard', this)">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-link" onclick="switchTab('users', this)">
+                    <i class="fas fa-users"></i> O'quvchilar
+                </div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-link" onclick="switchTab('teachers', this)">
+                    <i class="fas fa-chalkboard-teacher"></i> O'qituvchilar
+                </div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-link" onclick="switchTab('vacancies', this)">
+                    <i class="fas fa-briefcase"></i> Vakansiyalar
+                </div>
+            </div>
+            <div style="position: absolute; bottom: 20px; width: 100%;">
+                <div class="nav-item">
+                    <div class="nav-link text-danger" onclick="logout()" style="color: var(--danger) !important;">
+                        <i class="fas fa-sign-out-alt"></i> Tizimdan chiqish
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Dashboard Tab -->
+            <div id="tab-dashboard" class="tab-content">
+                <div class="section-header">
+                    <h2 class="section-title">Asosiy ko'rsatkichlar</h2>
+                </div>
+                
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="stat-card">
+                            <div class="stat-icon icon-primary">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="stat-users">0</h3>
+                                <p>O'quvchilar</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="stat-card">
+                            <div class="stat-icon icon-warning">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="stat-teachers">0</h3>
+                                <p>O'qituvchilar</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="stat-card">
+                            <div class="stat-icon icon-success">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="stat-vacancies">0</h3>
+                                <p>Vakansiyalar</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="stat-card">
+                            <div class="stat-icon icon-secondary">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="stat-applications">0</h3>
+                                <p>Arizalar</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="stat-card">
+                            <div class="stat-icon icon-danger">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="stat-news">0</h3>
+                                <p>Yangiliklar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="tab-users" class="tab-content" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Barcha O'quvchilar</h2>
+                    <button class="btn-add" onclick="openCreateModal('USER')">
+                        <i class="fas fa-plus"></i> O'quvchi qo'shish
+                    </button>
+                </div>
+                <div class="custom-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ism Familiya</th>
+                                <th>Telefon</th>
+                                <th>Yo'nalish</th>
+                                <th>Sana</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Teachers Tab -->
+            <div id="tab-teachers" class="tab-content" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Barcha O'qituvchilar</h2>
+                    <button class="btn-add" onclick="openCreateModal('TEACHER')">
+                        <i class="fas fa-plus"></i> O'qituvchi qo'shish
+                    </button>
+                </div>
+                <div class="custom-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ism Familiya</th>
+                                <th>Telefon</th>
+                                <th>Yo'nalish</th>
+                                <th>Sana</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachers-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Vacancies Tab -->
+            <div id="tab-vacancies" class="tab-content" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Barcha Vakansiyalar</h2>
+                </div>
+                <div class="custom-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Loyiha nomi</th>
+                                <th>O'qituvchi</th>
+                                <th>Yo'nalish</th>
+                                <th>Budjet</th>
+                                <th>Muddat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vacancies-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Create User Modal -->
+    <div id="create-user-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1000; align-items:center; justify-content:center;">
+        <div style="background:#1e293b; border-radius:20px; padding:40px; width:100%; max-width:480px; border:1px solid rgba(255,255,255,0.1); position:relative;">
+            <button onclick="closeCreateModal()" style="position:absolute; top:16px; right:20px; background:none; border:none; color:#94a3b8; font-size:1.4rem; cursor:pointer;"><i class="fas fa-times"></i></button>
+            <h4 id="modal-title" style="font-weight:700; margin-bottom:24px;">Yangi O'quvchi qo'shish</h4>
+            <div class="alert alert-danger d-none" id="modal-error"></div>
+            <div class="alert alert-success d-none" id="modal-success"></div>
+            <form id="create-user-form">
+                <input type="hidden" id="create-role">
+                <div style="margin-bottom:16px;">
+                    <label style="color:#94a3b8; font-size:0.85rem; margin-bottom:6px; display:block;">Telefon raqam</label>
+                    <input type="text" id="create-phone" class="form-control-custom" placeholder="masalan: 998901234567" required>
+                </div>
+                <div style="margin-bottom:16px;">
+                    <label style="color:#94a3b8; font-size:0.85rem; margin-bottom:6px; display:block;">Parol (4 xonali)</label>
+                    <input type="text" id="create-password" class="form-control-custom" placeholder="masalan: 1234" maxlength="4" required>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+                    <div>
+                        <label style="color:#94a3b8; font-size:0.85rem; margin-bottom:6px; display:block;">Ism</label>
+                        <input type="text" id="create-name" class="form-control-custom" placeholder="Ism" required>
+                    </div>
+                    <div>
+                        <label style="color:#94a3b8; font-size:0.85rem; margin-bottom:6px; display:block;">Familiya</label>
+                        <input type="text" id="create-surname" class="form-control-custom" placeholder="Familiya" required>
+                    </div>
+                </div>
+                <div style="margin-bottom:24px;">
+                    <label style="color:#94a3b8; font-size:0.85rem; margin-bottom:6px; display:block;">Yo'nalish</label>
+                    <select id="create-direction" class="form-control-custom" required style="cursor:pointer;">
+                        <option value="">-- Yo'nalishni tanlang --</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary-custom" id="create-submit-btn">Qo'shish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        const API_URL = '/api';
+        let accessToken = localStorage.getItem('admin_access_token');
+        let usersData = [];
+
+        // Formatting utilities
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('uz-UZ') + ' ' + date.toLocaleTimeString('uz-UZ', {hour: '2-digit', minute:'2-digit'});
+        }
+
+        // Setup API requests
+        async function apiCall(endpoint, method = 'GET', body = null) {
+            const headers = { 'Content-Type': 'application/json' };
+            if (accessToken) headers['Authorization'] = `Bearer ${accessToken}`;
+
+            const options = { method, headers };
+            if (body) options.body = JSON.stringify(body);
+
+            try {
+                const res = await fetch(`${API_URL}${endpoint}`, options);
+                if (res.status === 401) {
+                    logout();
+                    return null;
+                }
+                if (!res.ok) throw new Error('API Error');
+                return await res.json();
+            } catch (err) {
+                console.error(err);
+                return null;
+            }
+        }
+
+        // Auth handling
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await fetch(`${API_URL}/auth/admin/login/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone, password })
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    accessToken = data.access;
+                    localStorage.setItem('admin_access_token', data.access);
+                    localStorage.setItem('admin_refresh_token', data.refresh);
+                    checkAuth();
+                } else {
+                    document.getElementById('login-error').classList.remove('d-none');
+                }
+            } catch (err) {
+                document.getElementById('login-error').classList.remove('d-none');
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('admin_access_token');
+            localStorage.removeItem('admin_refresh_token');
+            accessToken = null;
+            checkAuth();
+        }
+
+        function checkAuth() {
+            if (accessToken) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('app-screen').style.display = 'flex';
+                loadDashboardData();
+            } else {
+                document.getElementById('login-screen').style.display = 'flex';
+                document.getElementById('app-screen').style.display = 'none';
+            }
+        }
+
+        // Tab Switching
+        function switchTab(tabName, element) {
+            // Update active link
+            if (element) {
+                document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                element.classList.add('active');
+            }
+
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
+            
+            // Show selected
+            document.getElementById(`tab-${tabName}`).style.display = 'block';
+
+            if (tabName === 'dashboard') loadDashboardData();
+            if (tabName === 'users' || tabName === 'teachers') loadUsersData();
+            if (tabName === 'vacancies') loadVacanciesData();
+        }
+
+        // Load Data
+        async function loadDashboardData() {
+            const stats = await apiCall('/admin/stats/');
+            if (stats) {
+                document.getElementById('stat-users').innerText = stats.total_users;
+                document.getElementById('stat-teachers').innerText = stats.total_teachers;
+                document.getElementById('stat-vacancies').innerText = stats.total_vacancies;
+                document.getElementById('stat-applications').innerText = stats.total_applications;
+                document.getElementById('stat-news').innerText = stats.total_news;
+            }
+        }
+
+        async function loadUsersData() {
+            const users = await apiCall('/admin/users/');
+            if (users) {
+                usersData = users;
+                
+                // Populate Users Table
+                const students = users.filter(u => u.role === 'USER');
+                const usersTbody = document.getElementById('users-table-body');
+                if (students.length === 0) {
+                    usersTbody.innerHTML = `<tr><td colspan="4" class="empty-state"><i class="fas fa-users-slash"></i><p>O'quvchilar topilmadi</p></td></tr>`;
+                } else {
+                    usersTbody.innerHTML = students.map(u => `
+                        <tr>
+                            <td>
+                                <div><strong>${u.name} ${u.surname}</strong></div>
+                            </td>
+                            <td>${u.phone}</td>
+                            <td><span class="badge-role badge-user">${u.direction}</span></td>
+                            <td>${formatDate(u.created_at)}</td>
+                        </tr>
+                    `).join('');
+                }
+
+                // Populate Teachers Table
+                const teachers = users.filter(u => u.role === 'TEACHER');
+                const teachersTbody = document.getElementById('teachers-table-body');
+                if (teachers.length === 0) {
+                    teachersTbody.innerHTML = `<tr><td colspan="4" class="empty-state"><i class="fas fa-chalkboard-teacher"></i><p>O'qituvchilar topilmadi</p></td></tr>`;
+                } else {
+                    teachersTbody.innerHTML = teachers.map(u => `
+                        <tr>
+                            <td>
+                                <div><strong>${u.name} ${u.surname}</strong></div>
+                            </td>
+                            <td>${u.phone}</td>
+                            <td><span class="badge-role badge-teacher">${u.direction}</span></td>
+                            <td>${formatDate(u.created_at)}</td>
+                        </tr>
+                    `).join('');
+                }
+            }
+        }
+
+        async function loadVacanciesData() {
+            const vacancies = await apiCall('/admin/vacancies/');
+            const tbody = document.getElementById('vacancies-table-body');
+            
+            if (vacancies && vacancies.length > 0) {
+                tbody.innerHTML = vacancies.map(v => `
+                    <tr>
+                        <td><strong>${v.name}</strong></td>
+                        <td>${v.teacher_name} ${v.teacher_surname}</td>
+                        <td><span class="badge-role badge-user">${v.direction}</span></td>
+                        <td>${v.money}</td>
+                        <td>${formatDate(v.deadline)}</td>
+                    </tr>
+                `).join('');
+            } else {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-state"><i class="fas fa-briefcase"></i><p>Vakansiyalar topilmadi</p></td></tr>`;
+            }
+        }
+
+        // ---- Create User Modal ----
+        const USER_DIRECTIONS = ['Mobile', 'Backend', 'Web', 'Figma', 'Robototexnika', 'SMM', 'Mobilograf'];
+        const TEACHER_DIRECTIONS = ['Mobile Teacher', 'Backend Teacher', 'Web Teacher', 'Figma Teacher', 'Robototexnika Teacher', 'SMM Teacher', 'Mobilograf Teacher'];
+
+        function openCreateModal(role) {
+            const modal = document.getElementById('create-user-modal');
+            const title = document.getElementById('modal-title');
+            const select = document.getElementById('create-direction');
+
+            document.getElementById('create-role').value = role;
+            document.getElementById('create-user-form').reset();
+            document.getElementById('modal-error').classList.add('d-none');
+            document.getElementById('modal-success').classList.add('d-none');
+
+            title.innerText = role === 'USER' ? "Yangi O'quvchi qo'shish" : "Yangi O'qituvchi qo'shish";
+
+            const directions = role === 'USER' ? USER_DIRECTIONS : TEACHER_DIRECTIONS;
+            select.innerHTML = '<option value="">-- Yo\'nalishni tanlang --</option>' +
+                directions.map(d => `<option value="${d}">${d}</option>`).join('');
+
+            modal.style.display = 'flex';
+        }
+
+        function closeCreateModal() {
+            document.getElementById('create-user-modal').style.display = 'none';
+        }
+
+        document.getElementById('create-user-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('create-submit-btn');
+            const errDiv = document.getElementById('modal-error');
+            const successDiv = document.getElementById('modal-success');
+
+            errDiv.classList.add('d-none');
+            successDiv.classList.add('d-none');
+            btn.disabled = true;
+            btn.innerText = 'Saqlanmoqda...';
+
+            const payload = {
+                phone: document.getElementById('create-phone').value.trim(),
+                password: document.getElementById('create-password').value.trim(),
+                name: document.getElementById('create-name').value.trim(),
+                surname: document.getElementById('create-surname').value.trim(),
+                direction: document.getElementById('create-direction').value,
+                role: document.getElementById('create-role').value,
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/admin/users/create/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${accessToken}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    successDiv.innerText = `${payload.role === 'USER' ? "O'quvchi" : "O'qituvchi"} muvaffaqiyatli qo'shildi!`;
+                    successDiv.classList.remove('d-none');
+                    document.getElementById('create-user-form').reset();
+                    // Refresh current tab data
+                    loadUsersData();
+                    setTimeout(() => closeCreateModal(), 1500);
+                } else {
+                    const data = await res.json();
+                    const errMsg = data.phone ? data.phone[0] :
+                                  data.direction ? data.direction[0] :
+                                  data.non_field_errors ? data.non_field_errors[0] :
+                                  'Xatolik yuz berdi. Ma\'lumotlarni tekshiring.';
+                    errDiv.innerText = errMsg;
+                    errDiv.classList.remove('d-none');
+                }
+            } catch (err) {
+                errDiv.innerText = 'Tarmoq xatosi. Qaytadan urinib ko\'ring.';
+                errDiv.classList.remove('d-none');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Qo\'shish';
+            }
+        });
+
+        // Initialize
+        checkAuth();
+    </script>
+</body>
+</html>
